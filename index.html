@@ -23,7 +23,8 @@ body{min-height:100%;background:linear-gradient(160deg,var(--green),var(--greenD
 .wrap{width:100%;max-width:360px;text-align:center}
 .brand{color:var(--cream);font-weight:800;letter-spacing:2px;font-size:14px;opacity:.92;margin-bottom:20px}
 .card{background:var(--surface);border-radius:26px;padding:32px 24px;box-shadow:0 20px 45px rgba(0,0,0,.28)}
-.icon{width:66px;height:66px;border-radius:20px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 18px}
+.mark{display:block;margin:0 auto 18px;animation:float 3.2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-1.5deg)}}
 .name{color:var(--ink);font-size:25px;font-weight:800;line-height:1.2;margin-bottom:10px}
 .meta{color:var(--ink);opacity:.72;font-size:16px;font-weight:500}
 .meta b{color:var(--green);opacity:1;font-weight:700}
@@ -35,7 +36,15 @@ body{min-height:100%;background:linear-gradient(160deg,var(--green),var(--greenD
   <div class="wrap">
     <div class="brand">📚 VOCABLY</div>
     <div class="card">
-      <div class="icon">📚</div>
+      <svg class="mark" width="88" height="76" viewBox="0 0 88 76" xmlns="http://www.w3.org/2000/svg">
+        <rect x="18" y="12" width="44" height="55" rx="10" fill="#E2E8D7" transform="rotate(-9 40 39)"/>
+        <g transform="rotate(7 48 38)">
+          <rect x="27" y="10" width="44" height="55" rx="10" fill="#FBF9F3" stroke="#E2E8D7" stroke-width="1"/>
+          <rect x="36" y="24" width="23" height="6" rx="3" fill="#C68A36"/>
+          <rect x="36" y="36" width="29" height="5" rx="2.5" fill="#34553B"/>
+          <rect x="36" y="46" width="17" height="5" rx="2.5" fill="#34553B" opacity="0.4"/>
+        </g>
+      </svg>
       <div class="name" id="name">Vokabeldeck</div>
       <div class="meta"><span id="flag">🌐</span> <span id="lang">Sprache</span> · <b id="count">0 Wörter</b></div>
     </div>
