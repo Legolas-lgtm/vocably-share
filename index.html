@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Vocably – Vokabeldeck</title>
 
-<!-- Rich preview card in WhatsApp / iMessage / etc. (static image; the deck itself is decoded below) -->
+<!-- Rich preview card in chats (static image; the deck itself is decoded below) -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Vocably" />
 <meta property="og:title" content="Ein Vocably-Vokabeldeck für dich" />
@@ -16,44 +16,31 @@
 <meta name="twitter:card" content="summary_large_image" />
 
 <style>
-  :root { --top:#4F46E5; --bottom:#06B6D4; --ink:#1c2126; --muted:#6b7280; }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html,body { margin:0; height:100%; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
-  body { min-height:100%; background:linear-gradient(135deg,var(--top),var(--bottom));
-         display:flex; align-items:center; justify-content:center; padding:24px; }
-  .wrap { width:100%; max-width:420px; text-align:center; color:#fff; }
-  .brand { font-weight:800; letter-spacing:2px; opacity:.95; margin-bottom:18px; font-size:15px; }
-  .brand svg { vertical-align:-2px; margin-right:6px; }
-  .card { background:#fff; border-radius:22px; padding:22px; text-align:left;
-          box-shadow:0 20px 40px rgba(0,0,0,.22); color:var(--ink); }
-  .name { font-size:26px; font-weight:800; line-height:1.15; margin:0 0 12px; }
-  .meta { display:flex; align-items:center; gap:8px; font-weight:600; font-size:15px; margin-bottom:6px; }
-  .meta .count { color:var(--top); }
-  hr { border:none; border-top:1px solid #eef0f3; margin:14px 0; }
-  .row { display:flex; justify-content:space-between; gap:12px; padding:5px 0; font-size:15px; }
-  .row .t { font-weight:600; } .row .d { color:var(--muted); }
-  .more { color:var(--top); font-weight:600; font-size:13px; margin-top:4px; }
-  .cta { display:inline-flex; align-items:center; gap:8px; margin-top:22px; width:100%;
-         justify-content:center; background:#fff; color:var(--top); font-weight:700; font-size:17px;
-         text-decoration:none; padding:16px 20px; border-radius:16px; box-shadow:0 10px 24px rgba(0,0,0,.18); }
-  .hint { margin-top:14px; font-size:13px; opacity:.9; }
-  .hint a { color:#fff; }
+:root{--green:#34553B;--greenDark:#284230;--gold:#C68A36;--cream:#F4F1E8;--surface:#FBF9F3;--ink:#21241D;--soft:#E2E8D7}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{min-height:100%;background:linear-gradient(160deg,var(--green),var(--greenDark));display:flex;align-items:center;justify-content:center;padding:28px}
+.wrap{width:100%;max-width:360px;text-align:center}
+.brand{color:var(--cream);font-weight:800;letter-spacing:2px;font-size:14px;opacity:.92;margin-bottom:20px}
+.card{background:var(--surface);border-radius:26px;padding:32px 24px;box-shadow:0 20px 45px rgba(0,0,0,.28)}
+.icon{width:66px;height:66px;border-radius:20px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 18px}
+.name{color:var(--ink);font-size:25px;font-weight:800;line-height:1.2;margin-bottom:10px}
+.meta{color:var(--ink);opacity:.72;font-size:16px;font-weight:500}
+.meta b{color:var(--green);opacity:1;font-weight:700}
+.open{display:block;margin-top:22px;background:var(--gold);color:#fff;font-weight:700;font-size:18px;text-decoration:none;padding:16px;border-radius:16px;box-shadow:0 8px 22px rgba(198,138,54,.45)}
+.get{display:inline-block;margin-top:16px;color:var(--cream);opacity:.85;font-size:14px;text-decoration:none;border-bottom:1px solid rgba(244,241,232,.45);padding-bottom:2px}
 </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="brand">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><rect x="3" y="5" width="14" height="16" rx="2"/><rect x="7" y="3" width="14" height="16" rx="2" opacity=".55"/></svg>VOCABLY
-    </div>
+    <div class="brand">📚 VOCABLY</div>
     <div class="card">
-      <h1 class="name" id="name">Vokabeldeck</h1>
-      <div class="meta"><span id="flag">🌐</span><span id="lang">Sprache</span><span>·</span><span class="count" id="count">0 Wörter</span></div>
-      <hr />
-      <div id="samples"></div>
-      <div class="more" id="more"></div>
+      <div class="icon">📚</div>
+      <div class="name" id="name">Vokabeldeck</div>
+      <div class="meta"><span id="flag">🌐</span> <span id="lang">Sprache</span> · <b id="count">0 Wörter</b></div>
     </div>
-    <a class="cta" id="open" href="#">📚 In Vocably öffnen</a>
-    <div class="hint">Noch keine App? <a id="get" href="#">Vocably holen</a></div>
+    <a class="open" id="open" href="#">In Vocably öffnen</a>
+    <a class="get" id="get" href="https://apps.apple.com/app/vocably">Noch keine App? Vocably holen</a>
   </div>
 
 <script>
@@ -66,26 +53,16 @@
     return new TextDecoder("utf-8").decode(bytes); }
 
   var code = (location.hash.match(/[#&]d=([^&]+)/) || [])[1] || "";
-  // The app is opened via the custom scheme, carrying the same code.
   document.getElementById("open").href = "vocably://import?d=" + code;
-  document.getElementById("get").href = "https://apps.apple.com/app/vocably"; // placeholder
 
   try {
     var deck = JSON.parse(fromB64url(code));
     var lang = (deck.languageCode||"").slice(0,2).toLowerCase();
+    var n = (deck.cards||[]).length;
     document.getElementById("name").textContent = deck.name || "Vokabeldeck";
     document.getElementById("flag").textContent = FLAGS[lang] || "🌐";
     document.getElementById("lang").textContent = NAMES[lang] || (deck.languageCode||"").toUpperCase();
-    var cards = deck.cards || [];
-    document.getElementById("count").textContent = cards.length + (cards.length===1?" Wort":" Wörter");
-    var s = document.getElementById("samples");
-    cards.slice(0,4).forEach(function(c){
-      var r=document.createElement("div"); r.className="row";
-      r.innerHTML='<span class="t"></span><span class="d"></span>';
-      r.querySelector(".t").textContent=c.term||""; r.querySelector(".d").textContent=c.translation||"";
-      s.appendChild(r);
-    });
-    if (cards.length>4) document.getElementById("more").textContent = "+ "+(cards.length-4)+" weitere";
+    document.getElementById("count").textContent = n === 1 ? "1 Wort" : n + " Wörter";
   } catch (e) { /* leave the generic card */ }
 })();
 </script>
